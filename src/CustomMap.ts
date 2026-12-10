@@ -11,7 +11,11 @@ export class CustomMap {
     private googleMap: google.maps.Map;
 
     constructor(htmlTagId: string) {
-        this.googleMap = new google.maps.Map(document.getElementById(htmlTagId), {
+        const element = document.getElementById(htmlTagId);
+        if (!element) {
+            throw new Error(`CustomMap: no element with id "${htmlTagId}"`);
+        }
+        this.googleMap = new google.maps.Map(element, {
             zoom: 1,
             center: {
                 lat: 0,
